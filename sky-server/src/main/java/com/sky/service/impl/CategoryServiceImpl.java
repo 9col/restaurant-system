@@ -82,7 +82,7 @@ public class CategoryServiceImpl implements CategoryService {
     /**
      * 根据分类类型查询
      *
-     * @param categoryPageQueryDTO
+     * @param type
      * @return
      */
     @Override
@@ -98,6 +98,9 @@ public class CategoryServiceImpl implements CategoryService {
     public void update(@RequestBody CategoryDTO categoryDTO) {
         Category category = new Category();
         BeanUtils.copyProperties(categoryDTO,category);
+        //手动设置更新信息
+        category.setUpdateTime(LocalDateTime.now());
+        category.setUpdateUser(BaseContext.getCurrentId());
         categoryMapper.update(category);
     }
 

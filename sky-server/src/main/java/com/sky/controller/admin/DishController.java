@@ -40,4 +40,16 @@ public class DishController {
         dishService.add(dishDTO);
         return Result.success();
     }
+
+    /**
+     * 修改状态
+     * @param id
+     * @return
+     */
+    @PostMapping("/status/{status}")
+    @ApiOperation("修改状态")
+    public Result startOrStop(@PathVariable Integer status, Long id){
+        dishService.startOrStop(status,id);
+        return Result.success();
+    }
 }

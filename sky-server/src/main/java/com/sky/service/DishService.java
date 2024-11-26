@@ -17,4 +17,9 @@ public interface DishService {
      * @param dishDTO
      */
     void add(DishDTO dishDTO);
+
+    /**
+     * 修改状态
+     */
+    void startOrStop(Integer status, Long id);
 }

@@ -44,4 +44,17 @@ public class DishServiceImpl implements DishService {
         dish.setStatus(StatusConstant.DISABLE);
         dishMapper.add(dish);
     }
+
+    /**
+     * 修改状态
+     * @param id
+     */
+    @Override
+    public void startOrStop(Integer status, Long id) {
+        Dish dish = Dish.builder()
+                .id(id)
+                .status(status)
+                .build();
+        dishMapper.update(dish);
+    }
 }

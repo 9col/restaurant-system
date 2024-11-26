@@ -36,4 +36,11 @@ public interface DishMapper {
             "VALUES (#{name},#{categoryId},#{price},#{image},#{description},#{status},#{createTime},#{updateTime},#{createUser},#{updateUser})")
     @AutoFill(value = OperationType.INSERT)
     void add(Dish dish);
+
+    /**
+     * 根据id修改信息
+     *
+     * @param dish
+     */
+    void update(Dish dish);
 }

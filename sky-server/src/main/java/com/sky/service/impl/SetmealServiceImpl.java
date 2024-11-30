@@ -30,4 +30,15 @@ public class SetmealServiceImpl implements SetmealService {
         List<SetmealVO> result = page.getResult();
         return new PageResult(total,result);
     }
+
+    /**
+     * 根据主键id查询套餐
+     * @param id
+     * @return
+     */
+    @Override
+    public SetmealVO getById(Long id) {
+        SetmealVO setmealVO = setmealMapper.getById(id);
+        return setmealVO;
+    }
 }

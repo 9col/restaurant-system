@@ -2,6 +2,7 @@ package com.sky.service;
 
 import com.sky.dto.SetmealPageQueryDTO;
 import com.sky.result.PageResult;
+import com.sky.vo.SetmealVO;
 
 public interface SetmealService {
     /**
@@ -10,4 +11,11 @@ public interface SetmealService {
      * @return
      */
     PageResult page(SetmealPageQueryDTO setmealPageQueryDTO);
+
+    /**
+     * 根据主键id查询套餐
+     * @param id
+     * @return
+     */
+    SetmealVO getById(Long id);
 }

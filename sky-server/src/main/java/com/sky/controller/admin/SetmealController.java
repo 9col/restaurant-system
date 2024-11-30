@@ -54,4 +54,16 @@ public class SetmealController {
         setmealService.addWithDish(setmealDTO);
         return Result.success();
     }
+
+    /**
+     * 修改销售状态
+     * @param status
+     * @return
+     */
+    @PostMapping("/status/{status}")
+    @ApiOperation("启售或停售")
+    public Result stratOrStop(@PathVariable Integer status,Long id){
+        setmealService.stratOrStop(status,id);
+        return Result.success();
+    }
 }

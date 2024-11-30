@@ -73,4 +73,18 @@ public class SetmealServiceImpl implements SetmealService {
         //批量插入集合套餐菜品
         setmealDishMapper.insertBatch(setmealDishes);
     }
+
+    /**
+     * 修改销售状态
+     * @param status
+     * @return
+     */
+    @Override
+    public void stratOrStop(Integer status,Long id) {
+        Setmeal setmeal = Setmeal.builder()
+                .id(id)
+                .status(status)
+                .build();
+        setmealDishMapper.update(setmeal);
+    }
 }

@@ -26,4 +26,11 @@ public interface SetmealService {
      * @return
      */
     void addWithDish(SetmealDTO setmealDTO);
+
+    /**
+     * 修改销售状态
+     * @param status
+     * @return
+     */
+    void stratOrStop(Integer status,Long id);
 }

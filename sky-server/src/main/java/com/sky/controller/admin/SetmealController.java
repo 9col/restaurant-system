@@ -11,6 +11,8 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @Api(tags = "套餐相关接口")
 @RequestMapping("/admin/setmeal")
@@ -64,6 +66,18 @@ public class SetmealController {
     @ApiOperation("启售或停售")
     public Result stratOrStop(@PathVariable Integer status,Long id){
         setmealService.stratOrStop(status,id);
+        return Result.success();
+    }
+
+    /**
+     * 批量删除套餐
+     * @param ids
+     * @return
+     */
+    @DeleteMapping
+    @ApiOperation("批量删除套餐")
+    public Result deleteBatch(@RequestParam List<Long> ids){
+        setmealService.deleteBatch(ids);
         return Result.success();
     }
 }

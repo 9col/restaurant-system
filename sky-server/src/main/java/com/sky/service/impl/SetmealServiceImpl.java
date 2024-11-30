@@ -94,7 +94,7 @@ public class SetmealServiceImpl implements SetmealService {
                 .id(id)
                 .status(status)
                 .build();
-        setmealDishMapper.update(setmeal);
+        setmealMapper.update(setmeal);
     }
 
     /**
@@ -115,5 +115,29 @@ public class SetmealServiceImpl implements SetmealService {
         setmealMapper.deleteByIds(ids);
         //删除套餐菜品
         setmealDishMapper.deleteBySetmealIds(ids);
+    }
+
+    /**
+     * 修改套餐信息
+     * @param setmealDTO
+     */
+    @Override
+    public void update(SetmealDTO setmealDTO) {
+        //拷贝数据
+        Setmeal setmeal = new Setmeal();
+        BeanUtils.copyProperties(setmealDTO,setmeal);
+        //更新套餐信息
+        setmealMapper.update(setmeal);
+        //先删除套餐菜品信息，再添加
+        setmealDishMapper.deleteBySetmealId(setmealDTO.getId());
+
+        List<SetmealDish> setmealDishes = setmealDTO.getSetmealDishes();
+        if (setmealDishes != null && setmealDishes.size()>0){
+            //遍历赋值setmealId
+            setmealDishes.forEach(setmealDish -> {
+                setmealDish.setSetmealId(setmealDTO.getId());
+            });
+            setmealDishMapper.insertBatch(setmealDishes);
+        }
     }
 }

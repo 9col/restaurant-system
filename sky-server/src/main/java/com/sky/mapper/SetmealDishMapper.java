@@ -4,6 +4,7 @@ import com.sky.annotation.AutoFill;
 import com.sky.entity.Setmeal;
 import com.sky.entity.SetmealDish;
 import com.sky.enumeration.OperationType;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -26,13 +27,6 @@ public interface SetmealDishMapper {
     void insertBatch(List<SetmealDish> setmealDishes);
 
     /**
-     * 根据主键id修改套餐信息
-     * @param setmeal
-     */
-    @AutoFill(value = OperationType.UPDATE)
-    void update(Setmeal setmeal);
-
-    /**
      * 根据套餐id查询套餐菜品
      * @param id
      * @return
@@ -45,4 +39,11 @@ public interface SetmealDishMapper {
      * @param setmealIds
      */
     void deleteBySetmealIds(List<Long> setmealIds);
+
+    /**
+     * 根据套餐id删除套餐菜品
+     * @param id
+     */
+    @Delete("delete from setmeal_dish where setmeal_id=#{id}")
+    void deleteBySetmealId(Long id);
 }

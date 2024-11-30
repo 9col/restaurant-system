@@ -102,9 +102,13 @@ public class DishServiceImpl implements DishService {
     @Override
     public DishVO getByIdWithFlavor(long id) {
         //查询菜品
-        DishVO dishVO = dishMapper.getByIdWhitFlavor(id);
+        Dish dish = dishMapper.getById(id);
         //查询菜品口味
-        dishFlavorMapper.getByDishId(dishVO.getId());
+        List<DishFlavor> dishFlavors = dishFlavorMapper.getByDishId(dish.getId());
+        //封装对象
+        DishVO dishVO = new DishVO();
+        BeanUtils.copyProperties(dish,dishVO);
+        dishVO.setFlavors(dishFlavors);
         return dishVO;
     }
 
@@ -127,6 +131,7 @@ public class DishServiceImpl implements DishService {
         if (setmealIds != null && setmealIds.size()>0){
                 throw new DeletionNotAllowedException(MessageConstant.DISH_BE_RELATED_BY_SETMEAL);
         }
+
         //删除菜品表中的菜品数据
         for (Long id : ids) {
             dishMapper.deleteById(id);

@@ -2,7 +2,9 @@ package com.sky.mapper;
 
 import com.github.pagehelper.Page;
 import com.sky.dto.SetmealPageQueryDTO;
+import com.sky.entity.Setmeal;
 import com.sky.vo.SetmealVO;
+import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -31,4 +33,12 @@ public interface SetmealMapper {
      */
     @Select("select * from setmeal where id = #{id}")
     SetmealVO getById(Long id);
+
+
+    /**
+     * 新增套餐
+     * @param setmeal
+     * @return
+     */
+    void insert(Setmeal setmeal);
 }

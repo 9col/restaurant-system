@@ -20,6 +20,12 @@
         </set>
         where id=#{id}
     </update>
+    <delete id="deleteByIds">
+        delete from dish where id in 
+            <foreach collection="ids" item="id" open="(" close=")" separator=",">
+                #{id}
+            </foreach>
+    </delete>
 
     <select id="page" resultType="com.sky.vo.DishVO">
         SELECT d.*,c.name as categoryName FROM dish d LEFT outer JOIN category c ON d.category_id = c.id

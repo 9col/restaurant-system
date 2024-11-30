@@ -56,14 +56,6 @@ public interface DishMapper {
     List<Dish> getByCategoryId(Long categoryId);
 
     /**
-     * 根据id查询菜品
-     * @param id
-     * @return
-     */
-    @Select("SELECT d.*,df.`value` FROM dish d left outer join dish_flavor df on d.id=df.dish_id where d.id=#{id}")
-    DishVO getByIdWhitFlavor(long id);
-
-    /**
      * 根据主键查询菜品
      *
      * @param id
@@ -78,4 +70,10 @@ public interface DishMapper {
      */
     @Delete("delete from dish where id=#{id}")
     void deleteById(Long id);
+
+    /**
+     * 根据主键批量删除菜品
+     * @param ids
+     */
+    void deleteByIds(List<Long> ids);
 }

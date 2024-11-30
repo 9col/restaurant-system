@@ -133,11 +133,15 @@ public class DishServiceImpl implements DishService {
         }
 
         //删除菜品表中的菜品数据
-        for (Long id : ids) {
+        /*for (Long id : ids) {
             dishMapper.deleteById(id);
             //删除菜品后，关联的口味也需要删除
             dishFlavorMapper.deleteByDishId(id);
-        }
+        }*/
+        //根据菜品id批量删除菜品
+        dishMapper.deleteByIds(ids);
+        //根据菜品id批量删除口味
+        dishFlavorMapper.deleteByDishIds(ids);
     }
 
     /**

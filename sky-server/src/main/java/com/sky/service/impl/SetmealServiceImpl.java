@@ -2,6 +2,7 @@ package com.sky.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.sky.constant.StatusConstant;
 import com.sky.dto.SetmealDTO;
 import com.sky.dto.SetmealPageQueryDTO;
 import com.sky.entity.Setmeal;
@@ -58,6 +59,7 @@ public class SetmealServiceImpl implements SetmealService {
         //拷贝数据
         Setmeal setmeal = new Setmeal();
         BeanUtils.copyProperties(setmealDTO,setmeal);
+        setmeal.setStatus(StatusConstant.DISABLE);
         //插入套餐
         setmealMapper.insert(setmeal);
         //获取插入套餐数据库自增生成的主键id

@@ -5,6 +5,7 @@ import com.sky.annotation.AutoFill;
 import com.sky.dto.SetmealPageQueryDTO;
 import com.sky.entity.Setmeal;
 import com.sky.enumeration.OperationType;
+import com.sky.vo.DishItemVO;
 import com.sky.vo.SetmealVO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
@@ -65,4 +66,16 @@ public interface SetmealMapper {
      * @return
      */
     List<Setmeal> list(Setmeal setmeal);
+
+    /**
+     * 根據套餐id查询菜品
+     * @param id
+     * @return
+     */
+    @Select("select sd.copies,sd.`name`,s.image,s.description " +
+            "FROM setmeal_dish sd " +
+            "LEFT JOIN setmeal s " +
+            "ON sd.setmeal_id = s.id " +
+            "WHERE s.category_id=#{id}")
+    List<DishItemVO> getSetmealDishBySetmealId(Long id);
 }

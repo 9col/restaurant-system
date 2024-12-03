@@ -72,10 +72,10 @@ public interface SetmealMapper {
      * @param id
      * @return
      */
-    @Select("select sd.copies,sd.`name`,s.image,s.description " +
+    @Select("select sd.copies,sd.`name`,d.image,d.description " +
             "FROM setmeal_dish sd " +
-            "LEFT JOIN setmeal s " +
-            "ON sd.setmeal_id = s.id " +
-            "WHERE s.category_id=#{id}")
+            "LEFT JOIN dish d " +
+            "ON sd.dish_id = d.id " +
+            "WHERE sd.setmeal_id=#{id}")
     List<DishItemVO> getSetmealDishBySetmealId(Long id);
 }

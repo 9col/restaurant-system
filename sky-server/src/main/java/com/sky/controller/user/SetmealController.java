@@ -1,5 +1,6 @@
 package com.sky.controller.user;
 
+import com.sky.constant.StatusConstant;
 import com.sky.entity.Setmeal;
 import com.sky.entity.SetmealDish;
 import com.sky.mapper.SetmealDishMapper;
@@ -27,7 +28,12 @@ public class SetmealController {
     @ApiOperation("根据分类id查询套餐")
     @GetMapping("/list")
     public Result<List<Setmeal>> getSetmealByCategoryId(Long categoryId){
-        List<Setmeal> setmeals = setmealService.getSetmealByCategoryId(categoryId);
+        //查询启售中的套餐
+        Setmeal setmeal = new Setmeal();
+        setmeal.setCategoryId(categoryId);
+        setmeal.setStatus(StatusConstant.ENABLE);
+
+        List<Setmeal> setmeals = setmealService.getSetmealByCategoryId(setmeal);
         return Result.success(setmeals);
     }
 

@@ -2,6 +2,7 @@ package com.sky.service;
 
 import com.sky.dto.SetmealDTO;
 import com.sky.dto.SetmealPageQueryDTO;
+import com.sky.entity.Dish;
 import com.sky.entity.Setmeal;
 import com.sky.result.PageResult;
 import com.sky.vo.DishItemVO;
@@ -53,10 +54,10 @@ public interface SetmealService {
 
     /**
      * 根据分类id查询套餐
-     * @param categoryId
+     * @param setmeal
      * @return
      */
-    List<Setmeal> getSetmealByCategoryId(Long categoryId);
+    List<Setmeal> getSetmealByCategoryId(Setmeal setmeal);
 
     /**
      * 根据套餐id查询包含的菜品

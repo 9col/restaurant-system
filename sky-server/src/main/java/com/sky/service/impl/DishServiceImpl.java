@@ -20,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -171,5 +172,29 @@ public class DishServiceImpl implements DishService {
             //向口味表添加n条数据
             dishFlavorMapper.insertBatch(flavors);//在sql语句中遍历直接批量插入
         }
+    }
+
+    /**
+     * 根据分类id查询菜品
+     * @param categoryId
+     * @return
+     */
+    @Override
+    public List<DishVO> getByCategoryIdWithFlavor(Long categoryId) {
+        //根据分类id查询菜品
+        List<Dish> dishList = dishMapper.getByCategoryId(categoryId);
+        //再查询每个菜品的口味
+        List<DishVO> dishVOList = new ArrayList<>();
+        for (Dish dish : dishList) {
+            //查询口味
+            List<DishFlavor> flavors = dishFlavorMapper.getByDishId(dish.getId());
+            //new一个DishVO并赋值
+            DishVO dishVO = new DishVO();
+            BeanUtils.copyProperties(dish,dishVO);
+            dishVO.setFlavors(flavors);
+            //将dishVO对象添加到集合中去
+            dishVOList.add(dishVO);
+        }
+        return dishVOList;
     }
 }

@@ -10,6 +10,7 @@ import com.sky.utils.JwtUtil;
 import com.sky.vo.DishVO;
 import com.sky.vo.UserLoginVO;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -36,6 +37,7 @@ public class UserController {
      * @return
      */
     @PostMapping("/login")
+    @ApiOperation("用户登录")
     public Result<UserLoginVO> login(@RequestBody UserLoginDTO userLoginDTO){
         //微信登录
         User user = userService.login(userLoginDTO);
@@ -44,7 +46,10 @@ public class UserController {
         //将用户id放入claims
         claims.put(JwtClaimsConstant.USER_ID,user.getId());
         //生成token
-        String token = JwtUtil.createJWT(jwtProperties.getUserSecretKey(), jwtProperties.getUserTtl(), claims);
+        String token = JwtUtil.createJWT(
+                jwtProperties.getUserSecretKey(),
+                jwtProperties.getUserTtl(),
+                claims);
         //封装vo
         UserLoginVO userLoginVO = UserLoginVO.builder()
                 .id(user.getId())

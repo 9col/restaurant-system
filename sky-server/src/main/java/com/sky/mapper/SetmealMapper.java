@@ -58,4 +58,11 @@ public interface SetmealMapper {
      * @param setmealIds
      */
     void deleteByIds(List<Long> setmealIds);
+
+    /**
+     * 根据条件动态查询套餐
+     * @param setmeal
+     * @return
+     */
+    List<Setmeal> list(Setmeal setmeal);
 }

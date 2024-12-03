@@ -71,4 +71,11 @@ public interface DishMapper {
      * @param ids
      */
     void deleteByIds(List<Long> ids);
+
+    /**
+     * 条件查询
+     * @param dish1
+     * @return
+     */
+    List<Dish> getByCategoryIdWithFlavor(Dish dish1);
 }

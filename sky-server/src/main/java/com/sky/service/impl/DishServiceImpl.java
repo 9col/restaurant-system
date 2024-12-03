@@ -102,7 +102,7 @@ public class DishServiceImpl implements DishService {
      * @return
      */
     @Override
-    public DishVO getByIdWithFlavor(long id) {
+    public DishVO getByIdWithFlavor(Long id) {
         //查询菜品
         Dish dish = dishMapper.getById(id);
         //查询菜品口味
@@ -180,9 +180,9 @@ public class DishServiceImpl implements DishService {
      * @return
      */
     @Override
-    public List<DishVO> getByCategoryIdWithFlavor(Long categoryId) {
+    public List<DishVO> getByCategoryIdWithFlavor(Dish dish1) {
         //根据分类id查询菜品
-        List<Dish> dishList = dishMapper.getByCategoryId(categoryId);
+        List<Dish> dishList = dishMapper.getByCategoryIdWithFlavor(dish1);
         //再查询每个菜品的口味
         List<DishVO> dishVOList = new ArrayList<>();
         for (Dish dish : dishList) {

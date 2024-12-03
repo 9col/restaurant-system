@@ -1,5 +1,6 @@
 package com.sky.controller.user;
 
+import com.sky.constant.StatusConstant;
 import com.sky.entity.Dish;
 import com.sky.result.Result;
 import com.sky.service.DishService;
@@ -29,7 +30,11 @@ public class DishController {
     @GetMapping("/list")
     @ApiOperation("根据分类id查询菜品")
     public Result<List<DishVO>> list(Long categoryId){
-        List<DishVO> list = dishService.getByCategoryIdWithFlavor(categoryId);
+        //要查询启售中的菜品
+        Dish dish = new Dish();
+        dish.setStatus(StatusConstant.ENABLE);
+        dish.setCategoryId(categoryId);
+        List<DishVO> list = dishService.getByCategoryIdWithFlavor(dish);
         return Result.success(list);
     }
 }

@@ -41,7 +41,7 @@ public interface DishService {
      * @param id
      * @return
      */
-    DishVO getByIdWithFlavor(long id);
+    DishVO getByIdWithFlavor(Long id);
 
     /**
      * 批量删除菜品
@@ -61,5 +61,5 @@ public interface DishService {
      * @param categoryId
      * @return
      */
-    List<DishVO> getByCategoryIdWithFlavor(Long categoryId);
+    List<DishVO> getByCategoryIdWithFlavor(Dish dish);
 }

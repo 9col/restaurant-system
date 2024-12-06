@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -78,4 +79,32 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
                 .build();
         return shoppingCartMapper.list(shoppingCart);
     }
+
+    /**
+     * 删除购物车中的一个商品
+     * @param shoppingCartDTO
+     */
+    @Override
+    public void delete(ShoppingCartDTO shoppingCartDTO) {
+        ShoppingCart shoppingCart = new ShoppingCart();
+        BeanUtils.copyProperties(shoppingCartDTO,shoppingCart);
+        shoppingCart.setUserId(BaseContext.getCurrentId());
+        //查表得到数量
+        List<ShoppingCart> list = shoppingCartMapper.list(shoppingCart);
+        if (list != null && !list.isEmpty()){//如果查到同一件商品的不同口味
+            ShoppingCart shoppingCart1 = list.get(0);
+            Integer number = shoppingCart1.getNumber();
+            if (number == 1){
+                //清除数据
+                shoppingCartMapper.deleteById(shoppingCart1.getId());
+            }
+            if (number > 1){
+                //更新数量
+                shoppingCart1.setNumber(shoppingCart1.getNumber() - 1);
+                shoppingCartMapper.updateNumberById(shoppingCart1);
+            }
+        }
+
+    }
+
 }

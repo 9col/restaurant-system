@@ -43,4 +43,11 @@ public class ShopCarController {
         List<ShoppingCart> shoppingCarts = shoppingCartService.showShoppingCart();
         return Result.success(shoppingCarts);
     }
+
+    @PostMapping("/sub")
+    @ApiOperation("删除购物车一项")
+    public Result deleteOne(@RequestBody ShoppingCartDTO shoppingCartDTO ){
+        shoppingCartService.delete(shoppingCartDTO);
+        return Result.success();
+    }
 }

@@ -19,8 +19,9 @@ public interface ShoppingCartService {
     List<ShoppingCart> showShoppingCart();
 
     /**
-     * 批量删除购物车中的商品
+     * 删除购物车中一个商品
      * @param shoppingCartDTO
+     * @return
      */
     void delete(ShoppingCartDTO shoppingCartDTO);
 }

@@ -44,6 +44,11 @@ public class ShopCarController {
         return Result.success(shoppingCarts);
     }
 
+    /**
+     * 删除购物车中一个商品
+     * @param shoppingCartDTO
+     * @return
+     */
     @PostMapping("/sub")
     @ApiOperation("删除购物车一项")
     public Result deleteOne(@RequestBody ShoppingCartDTO shoppingCartDTO ){

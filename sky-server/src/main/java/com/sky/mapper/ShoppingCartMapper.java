@@ -40,4 +40,11 @@ public interface ShoppingCartMapper {
      */
     @Delete("delete from shopping_cart where id=#{id}")
     void deleteById(Long id);
+
+    /**
+     * 清空购物车
+     * @return
+     */
+    @Delete("delete from shopping_cart where user_id=#{userId}")
+    void clean(Long userId);
 }

@@ -39,4 +39,16 @@ public class AddressBookServiceImpl implements AddressBookService {
         AddressBook defaultBook = addressBooks.get(0);
         return defaultBook;
     }
+
+    /**
+     * 设置默认地址
+     * @param addressBook
+     * @return
+     */
+    @Override
+    public void setDefault(AddressBook addressBook) {
+        addressBook.setIsDefault(1);
+        addressBook.setUserId(BaseContext.getCurrentId());
+        addressBookMapper.update(addressBook);
+    }
 }

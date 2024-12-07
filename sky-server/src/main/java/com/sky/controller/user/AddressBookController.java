@@ -8,7 +8,6 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.sql.ResultSet;
 
 @RestController
 @Api(tags = "C端地址簿相关接口")
@@ -39,5 +38,17 @@ public class AddressBookController {
     public Result<AddressBook> getDefault(){
         AddressBook addressBook = addressBookService.getDefault();
         return Result.success(addressBook);
+    }
+
+    /**
+     * 设置默认地址
+     * @param addressBook
+     * @return
+     */
+    @PutMapping("/default")
+    @ApiOperation("设置默认地址")
+    public Result setDefault(@RequestBody AddressBook addressBook){
+        addressBookService.setDefault(addressBook);
+        return Result.success();
     }
 }

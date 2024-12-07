@@ -16,4 +16,11 @@ public interface AddressBookService {
      * @return
      */
     AddressBook getDefault();
+
+    /**
+     * 设置默认地址
+     * @param id
+     * @return
+     */
+    void setDefault(AddressBook addressBook);
 }

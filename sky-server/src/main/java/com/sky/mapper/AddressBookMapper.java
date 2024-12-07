@@ -23,4 +23,10 @@ public interface AddressBookMapper {
      * @return
      */
     List<AddressBook> list(AddressBook addressBook);
+
+    /**
+     * 条件修改地址
+     * @param addressBook
+     */
+    void update(AddressBook addressBook);
 }

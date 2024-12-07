@@ -6,10 +6,9 @@ import com.sky.service.AddressBookService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.sql.ResultSet;
 
 @RestController
 @Api(tags = "C端地址簿相关接口")
@@ -29,5 +28,16 @@ public class AddressBookController {
     public Result add(@RequestBody AddressBook addressBook){
         addressBookService.add(addressBook);
         return Result.success();
+    }
+
+    /**
+     * 查询默认地址
+     * @return
+     */
+    @GetMapping("/default")
+    @ApiOperation("查询默认地址")
+    public Result<AddressBook> getDefault(){
+        AddressBook addressBook = addressBookService.getDefault();
+        return Result.success(addressBook);
     }
 }

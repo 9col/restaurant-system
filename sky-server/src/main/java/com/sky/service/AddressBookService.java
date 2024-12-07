@@ -10,4 +10,10 @@ public interface AddressBookService {
      * @return
      */
     void add(AddressBook addressBook);
+
+    /**
+     * 查询默认地址
+     * @return
+     */
+    AddressBook getDefault();
 }

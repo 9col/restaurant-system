@@ -3,9 +3,12 @@ package com.sky.service.impl;
 import com.sky.context.BaseContext;
 import com.sky.entity.AddressBook;
 import com.sky.mapper.AddressBookMapper;
+import com.sky.result.Result;
 import com.sky.service.AddressBookService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class AddressBookServiceImpl implements AddressBookService {
@@ -21,5 +24,19 @@ public class AddressBookServiceImpl implements AddressBookService {
         Long userId = BaseContext.getCurrentId();
         addressBook.setUserId(userId);
         addressBookMapper.add(addressBook);
+    }
+
+    /**
+     * 查询默认地址
+     * @return
+     */
+    @Override
+    public AddressBook getDefault() {
+        AddressBook addressBook = new AddressBook();
+        addressBook.setUserId(BaseContext.getCurrentId());
+        addressBook.setIsDefault(1);
+        List<AddressBook> addressBooks = addressBookMapper.list(addressBook);
+        AddressBook defaultBook = addressBooks.get(0);
+        return defaultBook;
     }
 }

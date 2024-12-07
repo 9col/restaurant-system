@@ -5,9 +5,11 @@ import com.sky.result.Result;
 import com.sky.service.AddressBookService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import org.apache.ibatis.annotations.Delete;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.lang.management.LockInfo;
 import java.util.List;
 
 
@@ -86,6 +88,18 @@ public class AddressBookController {
     @ApiOperation("根据id修改地址")
     public Result updateById(@RequestBody AddressBook addressBook){
         addressBookService.updateById(addressBook);
+        return Result.success();
+    }
+
+    /**
+     * 根据id删除地址
+     * @param id
+     * @return
+     */
+    @DeleteMapping
+    @ApiOperation("根据id删除地址")
+    public Result deleteById(Long id){
+        addressBookService.delete(id);
         return Result.success();
     }
 }

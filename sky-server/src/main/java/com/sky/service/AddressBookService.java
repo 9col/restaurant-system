@@ -44,4 +44,11 @@ public interface AddressBookService {
      * @return
      */
     void updateById(AddressBook addressBook);
+
+    /**
+     * 根据id删除地址
+     * @param id
+     * @return
+     */
+    void delete(Long id);
 }

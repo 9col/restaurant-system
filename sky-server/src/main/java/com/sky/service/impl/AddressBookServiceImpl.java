@@ -23,6 +23,7 @@ public class AddressBookServiceImpl implements AddressBookService {
     public void add(AddressBook addressBook) {
         Long userId = BaseContext.getCurrentId();
         addressBook.setUserId(userId);
+        addressBook.setIsDefault(0);
         addressBookMapper.add(addressBook);
     }
 
@@ -77,6 +78,14 @@ public class AddressBookServiceImpl implements AddressBookService {
         AddressBook book = list.get(0);
         return book;
     }
-
+    /**
+     * 根据id修改地址
+     * @param addressBook
+     * @return
+     */
+    @Override
+    public void updateById(AddressBook addressBook) {
+        addressBookMapper.update(addressBook);
+    }
 
 }

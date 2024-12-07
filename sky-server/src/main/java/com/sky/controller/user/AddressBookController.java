@@ -76,4 +76,16 @@ public class AddressBookController {
         AddressBook addressBook = addressBookService.getById(id);
         return Result.success(addressBook);
     }
+
+    /**
+     * 根据id修改地址
+     * @param addressBook
+     * @return
+     */
+    @PutMapping
+    @ApiOperation("根据id修改地址")
+    public Result updateById(@RequestBody AddressBook addressBook){
+        addressBookService.updateById(addressBook);
+        return Result.success();
+    }
 }

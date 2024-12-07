@@ -2,6 +2,8 @@ package com.sky.service;
 
 import com.sky.entity.AddressBook;
 
+import java.util.List;
+
 
 public interface AddressBookService {
     /**
@@ -19,8 +21,21 @@ public interface AddressBookService {
 
     /**
      * 设置默认地址
-     * @param id
+     * @param addressBook
      * @return
      */
     void setDefault(AddressBook addressBook);
+
+    /**
+     * 查询用户所有地址
+     * @return
+     */
+    List<AddressBook> getAll();
+
+    /**
+     * 根据id查询地址
+     * @param id
+     * @return
+     */
+    AddressBook getById(Long id);
 }

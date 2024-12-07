@@ -51,4 +51,32 @@ public class AddressBookServiceImpl implements AddressBookService {
         addressBook.setUserId(BaseContext.getCurrentId());
         addressBookMapper.update(addressBook);
     }
+
+    /**
+     * 查询用户所有地址
+     * @return
+     */
+    @Override
+    public List<AddressBook> getAll() {
+        AddressBook addressBook = new AddressBook();
+        addressBook.setUserId(BaseContext.getCurrentId());
+        List<AddressBook> list = addressBookMapper.list(addressBook);
+        return list;
+    }
+
+    /**
+     * 根据id查询地址
+     * @param id
+     * @return
+     */
+    @Override
+    public AddressBook getById(Long id) {
+        AddressBook addressBook = new AddressBook();
+        addressBook.setId(id);
+        List<AddressBook> list = addressBookMapper.list(addressBook);
+        AddressBook book = list.get(0);
+        return book;
+    }
+
+
 }

@@ -8,6 +8,8 @@ import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 
 @RestController
 @Api(tags = "C端地址簿相关接口")
@@ -50,5 +52,28 @@ public class AddressBookController {
     public Result setDefault(@RequestBody AddressBook addressBook){
         addressBookService.setDefault(addressBook);
         return Result.success();
+    }
+
+    /**
+     * 查询用户所有地址
+     * @return
+     */
+    @GetMapping("/list")
+    @ApiOperation("查询用户所有地址")
+    public Result<List<AddressBook>> getAllAddress(){
+        List<AddressBook> list = addressBookService.getAll();
+        return Result.success(list);
+    }
+
+    /**
+     * 根据id查询地址
+     * @param id
+     * @return
+     */
+    @GetMapping("{id}")
+    @ApiOperation("根据id查询地址")
+    public Result<AddressBook> getById(@PathVariable Long id){
+        AddressBook addressBook = addressBookService.getById(id);
+        return Result.success(addressBook);
     }
 }

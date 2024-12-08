@@ -48,6 +48,9 @@ public class AddressBookServiceImpl implements AddressBookService {
      */
     @Override
     public void setDefault(AddressBook addressBook) {
+        //将当前用户所有地址的默认地址改为0
+        addressBookMapper.setAllDefault0(BaseContext.getCurrentId());
+
         addressBook.setIsDefault(1);
         addressBook.setUserId(BaseContext.getCurrentId());
         addressBookMapper.update(addressBook);

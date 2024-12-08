@@ -1,9 +1,7 @@
 package com.sky.mapper;
 
 import com.sky.entity.AddressBook;
-import org.apache.ibatis.annotations.Delete;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.*;
 
 import java.util.List;
 
@@ -38,4 +36,19 @@ public interface AddressBookMapper {
      */
     @Delete("delete from address_book where id =#{id}")
     void delete(Long id);
+
+    /**
+     * 将当前用户的所有地址设置为0
+     * @param currentId
+     */
+    @Update("update address_book set is_default=0 where user_id=#{currentId}")
+    void setAllDefault0(Long currentId);
+
+    /**
+     * 根据id查询
+     * @param id
+     * @return
+     */
+    @Select("select * from address_book where id=#{id}")
+    AddressBook getById(Long id);
 }

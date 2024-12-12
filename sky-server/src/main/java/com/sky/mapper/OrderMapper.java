@@ -3,6 +3,9 @@ package com.sky.mapper;
 import com.sky.entity.Orders;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
+
+import java.time.LocalDateTime;
 
 @Mapper
 public interface OrderMapper {
@@ -23,4 +26,14 @@ public interface OrderMapper {
      * @param orders
      */
     void update(Orders orders);
+
+    /**
+     * 用于替换微信支付更新数据库状态问题
+     * @param orderPaidStatus
+     * @param orderStatus
+     * @param checkOutTime
+     * @param orderNumber
+     */
+    @Update("update orders set status=#{orderStatus},pay_status=#{orderPaidStatus},checkout_time=#{checkOutTime} where number=#{orderNumber}")
+    void updateStatus(Integer orderPaidStatus, Integer orderStatus, LocalDateTime checkOutTime, String orderNumber);
 }

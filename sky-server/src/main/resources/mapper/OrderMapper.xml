@@ -42,5 +42,12 @@
         </set>
         where id = #{id}
     </update>
+    <select id="page" resultType="com.sky.vo.OrderVO">
+        select * from orders
+        <where>
+            <if test="userId != null">and user_id=#{userId}</if>
+            <if test="status != null">and status=#{status}</if>
+        </where>
+    </select>
 
 </mapper>

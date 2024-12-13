@@ -50,7 +50,7 @@ public interface OrderService {
      * 取消订单
      * @param id
      */
-    void cancel(Long id);
+    void cancel(Long id) throws Exception;
 
     /**
      * 再来一单

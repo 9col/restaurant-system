@@ -43,25 +43,26 @@ public class OrderServiceImpl implements OrderService {
     private WeChatPayUtil weChatPayUtil;
     @Autowired
     private UserMapper userMapper;
+
     @Override
     @Transactional
     public OrderSubmitVO submitOrder(OrdersSubmitDTO ordersSubmitDTO) {
         //处理业务异常（地址簿为空、购物车数据为空不能下单）
         AddressBook addressBook = addressBookMapper.getById(ordersSubmitDTO.getAddressBookId());
-        if (addressBook==null){
+        if (addressBook == null) {
             throw new AddressBookBusinessException(MessageConstant.ADDRESS_BOOK_IS_NULL);
         }
         Long userId = BaseContext.getCurrentId();
         ShoppingCart shoppingCart = new ShoppingCart();
         shoppingCart.setUserId(userId);
         List<ShoppingCart> shoppingCartList = shoppingCartMapper.list(shoppingCart);
-        if (shoppingCartList==null){
+        if (shoppingCartList == null) {
             throw new ShoppingCartBusinessException(MessageConstant.SHOPPING_CART_IS_NULL);
         }
 
         //构造订单数据
         Orders order = new Orders();
-        BeanUtils.copyProperties(ordersSubmitDTO,order);
+        BeanUtils.copyProperties(ordersSubmitDTO, order);
         order.setPhone(addressBook.getPhone());
         order.setAddress(addressBook.getDetail());
         order.setConsignee(addressBook.getConsignee());
@@ -78,7 +79,7 @@ public class OrderServiceImpl implements OrderService {
         //向订单明细表插入n条数据
         for (ShoppingCart cart : shoppingCartList) {
             OrderDetail orderDetail = new OrderDetail();
-            BeanUtils.copyProperties(cart,orderDetail);
+            BeanUtils.copyProperties(cart, orderDetail);
             orderDetail.setOrderId(order.getId());//设置订单明细关联的订单id
             orderDetailsList.add(orderDetail);
         }
@@ -126,7 +127,7 @@ public class OrderServiceImpl implements OrderService {
 
         //不调用微信支付接口
         JSONObject jsonObject = new JSONObject();
-        jsonObject.put("code","ORDERPAID");
+        jsonObject.put("code", "ORDERPAID");
         OrderPaymentVO vo = jsonObject.toJavaObject(OrderPaymentVO.class);
         vo.setPackageStr(jsonObject.getString("package"));
         //为替微信支付成功后的数据库订单状态更新，多定义一个方法进行修改
@@ -138,7 +139,7 @@ public class OrderServiceImpl implements OrderService {
         String orderNumber = ordersPaymentDTO.getOrderNumber();
 
 
-        orderMapper.updateStatus(OrderPaidStatus,OrderStatus,check_out_time,orderNumber);
+        orderMapper.updateStatus(OrderPaidStatus, OrderStatus, check_out_time, orderNumber);
 
         return vo;
     }
@@ -165,6 +166,7 @@ public class OrderServiceImpl implements OrderService {
 
     /**
      * 历史订单查询
+     *
      * @param pageNum
      * @param pageSize
      * @param status
@@ -179,22 +181,45 @@ public class OrderServiceImpl implements OrderService {
         ordersPageQueryDTO.setUserId(userId);
         ordersPageQueryDTO.setStatus(status);
         //开始分页
-        PageHelper.startPage(pageNum,pageSize);
+        PageHelper.startPage(pageNum, pageSize);
         Page<Orders> page = orderMapper.page(ordersPageQueryDTO);
-        //todo 查询订单明细
+        // 查询订单明细
         List<OrderVO> list = new ArrayList<>();
-        if (page != null && page.getTotal()>0){
+        if (page != null && page.getTotal() > 0) {
             for (Orders order : page) {
                 Long orderId = order.getId();//订单id
                 List<OrderDetail> orderDetails = orderDetailMapper.getByOrderId(orderId);
                 OrderVO orderVO = new OrderVO();
-                BeanUtils.copyProperties(order,orderVO);
+                BeanUtils.copyProperties(order, orderVO);
                 orderVO.setOrderDetailList(orderDetails);
                 list.add(orderVO);
             }
         }
-        return new PageResult(page.getTotal(),list);
+        return new PageResult(page.getTotal(), list);
     }
 
+    /**
+     * 查询订单详情
+     *
+     * @param id
+     * @return
+     */
+    @Override
+    public OrderVO getOrderDetailById(Long id) {
+        //查询订单详情准备赋值给vo
+        List<OrderDetail> list = orderDetailMapper.getByOrderId(id);
+        //查询订单信息赋值给vo
+        Orders order = orderMapper.getById(id);
+        OrderVO orderVO = new OrderVO();
+        BeanUtils.copyProperties(order, orderVO);
 
+        List<OrderDetail> orderDetails = new ArrayList<>();
+        //把订单详情集合遍历添加到vo中
+        for (OrderDetail detail : list) {
+            orderDetails.add(detail);
+        }
+        orderVO.setOrderDetailList(orderDetails);
+
+        return orderVO;
+    }
 }

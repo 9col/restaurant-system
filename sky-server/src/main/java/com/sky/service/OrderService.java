@@ -8,6 +8,8 @@ import com.sky.vo.OrderPaymentVO;
 import com.sky.vo.OrderSubmitVO;
 import com.sky.vo.OrderVO;
 
+import java.util.List;
+
 public interface OrderService {
     /**
      * C端提交订单
@@ -37,4 +39,10 @@ public interface OrderService {
      */
     PageResult historyOrders(int page, int pageSize, Integer status);
 
+    /**
+     * 查询订单详情
+     * @param id
+     * @return
+     */
+    OrderVO getOrderDetailById(Long id);
 }

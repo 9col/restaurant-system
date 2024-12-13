@@ -16,6 +16,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController("userOrderController")
 @Api(tags = "C端订单相关接口")
 @RequestMapping("/user/order")
@@ -65,5 +67,16 @@ public class OrderController {
         return Result.success(pageResult);
     }
 
+    /**
+     * 查询订单详情
+     * @param id
+     * @return
+     */
+    @GetMapping("details/{id}")
+    @ApiOperation("查询订单详情")
+    public Result<OrderVO> getOrderDetailById(@PathVariable Long id){
+        OrderVO orderVO = orderService.getOrderDetailById(id);
+        return Result.success(orderVO);
+    }
 
 }

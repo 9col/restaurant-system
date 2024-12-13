@@ -46,4 +46,12 @@ public interface OrderMapper {
      * @return
      */
     Page<Orders> page(OrdersPageQueryDTO ordersPageQueryDTO);
+
+    /**
+     * 根据id查询订单
+     * @param orderId
+     * @return
+     */                                                                                                           
+    @Select("select * from orders where id=#{orderId}")
+    Orders getById(Long orderId);
 }

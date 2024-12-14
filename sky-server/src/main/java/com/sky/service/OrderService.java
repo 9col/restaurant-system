@@ -81,4 +81,10 @@ public interface OrderService {
      * @param rejectionDTO
      */
     void rejection(OrdersRejectionDTO rejectionDTO);
+
+    /**
+     * 管理取消订单
+     * @param ordersCancelDTO
+     */
+    void adminCancel(OrdersCancelDTO ordersCancelDTO);
 }

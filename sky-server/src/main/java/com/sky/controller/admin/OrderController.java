@@ -1,5 +1,6 @@
 package com.sky.controller.admin;
 
+import com.sky.dto.OrdersCancelDTO;
 import com.sky.dto.OrdersConfirmDTO;
 import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.dto.OrdersRejectionDTO;
@@ -71,6 +72,12 @@ public class OrderController {
     @ApiOperation("拒单")
     public Result rejection(@RequestBody OrdersRejectionDTO rejectionDTO){
         orderService.rejection(rejectionDTO);
+        return Result.success();
+    }
+
+    @PutMapping("/cancel")
+    public Result adminCancel(OrdersCancelDTO ordersCancelDTO){
+        orderService.adminCancel(ordersCancelDTO);
         return Result.success();
     }
 

@@ -3,6 +3,7 @@ package com.sky.mapper;
 import com.github.pagehelper.Page;
 import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.entity.Orders;
+import com.sky.vo.OrderStatisticsVO;
 import com.sky.vo.OrderVO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
@@ -54,4 +55,11 @@ public interface OrderMapper {
      */                                                                                                           
     @Select("select * from orders where id=#{orderId}")
     Orders getById(Long orderId);
+
+    /**
+     *  各个状态的订单数量统计
+     * @return
+     */
+    @Select("select count(id) from orders where status=#{status}")
+    Integer getStatisticsNumber(Integer status);
 }

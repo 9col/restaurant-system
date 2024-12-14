@@ -325,7 +325,6 @@ public class OrderServiceImpl implements OrderService {
         Page<Orders> orders = orderMapper.page(ordersPageQueryDTO);
         long total = orders.getTotal();
         List<Orders> ordersList = orders.getResult();
-        if (!ordersList.isEmpty()) {
             //创建一个orderVOS集合
             List<OrderVO> orderVOS = new ArrayList<>();
             //遍历订单集合拷贝属性到vo
@@ -347,8 +346,6 @@ public class OrderServiceImpl implements OrderService {
             }
             //返回result对象
             return new PageResult(total, orderVOS);
-        }
-        return null;
     }
 }
 

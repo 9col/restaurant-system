@@ -337,11 +337,19 @@ public class OrderServiceImpl implements OrderService {
                 //得到订单id查询订单详情
                 List<OrderDetail> orderDetails = orderDetailMapper.getByOrderId(orderId);
                 //遍历订单详情封装VO所需数据dishes
-                for (OrderDetail detail : orderDetails) {
+               /* for (OrderDetail detail : orderDetails) {
                     String dishes = detail.getName() + "*" + detail.getNumber() + "；";
                     //将数据添加到vo中
                     orderVO.setOrderDishes(dishes);
+                }*/
+                StringBuilder dishesBuilder = new StringBuilder();
+                for (OrderDetail detail : orderDetails) {
+                    if (dishesBuilder.length() > 0) {
+                        dishesBuilder.append("；");
+                    }
+                    dishesBuilder.append(detail.getName()).append("*").append(detail.getNumber());
                 }
+                orderVO.setOrderDishes(dishesBuilder.toString());
                 //遍历完成将vo添加到vos中
                 orderVOS.add(orderVO);
             }

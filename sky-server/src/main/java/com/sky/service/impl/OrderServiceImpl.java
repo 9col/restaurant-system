@@ -14,6 +14,7 @@ import com.sky.exception.OrderBusinessException;
 import com.sky.exception.ShoppingCartBusinessException;
 import com.sky.mapper.*;
 import com.sky.result.PageResult;
+import com.sky.result.Result;
 import com.sky.service.OrderService;
 import com.sky.utils.WeChatPayUtil;
 import com.sky.vo.OrderPaymentVO;
@@ -28,6 +29,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import java.util.stream.Collectors;
 
 @Service
@@ -311,5 +313,42 @@ public class OrderServiceImpl implements OrderService {
 //
 //        // 将购物车对象批量添加到数据库
 //        shoppingCartMapper.insertBatch(shoppingCartList);
+
+    /**
+     * 管理端订单搜索
+     * @param ordersPageQueryDTO
+     * @return
+     */
+    @Override
+    public PageResult conditionSearch(OrdersPageQueryDTO ordersPageQueryDTO) {
+        PageHelper.startPage(ordersPageQueryDTO.getPage(), ordersPageQueryDTO.getPageSize());
+        Page<Orders> orders = orderMapper.page(ordersPageQueryDTO);
+        long total = orders.getTotal();
+        List<Orders> ordersList = orders.getResult();
+        if (!ordersList.isEmpty()) {
+            //创建一个orderVOS集合
+            List<OrderVO> orderVOS = new ArrayList<>();
+            //遍历订单集合拷贝属性到vo
+            for (Orders order : ordersList) {
+                OrderVO orderVO = new OrderVO();
+                BeanUtils.copyProperties(order, orderVO);
+                //设置dishes属性（string类型）
+                Long orderId = order.getId();
+                //得到订单id查询订单详情
+                List<OrderDetail> orderDetails = orderDetailMapper.getByOrderId(orderId);
+                //遍历订单详情封装VO所需数据dishes
+                for (OrderDetail detail : orderDetails) {
+                    String dishes = detail.getName() + "*" + detail.getNumber() + "；";
+                    //将数据添加到vo中
+                    orderVO.setOrderDishes(dishes);
+                }
+                //遍历完成将vo添加到vos中
+                orderVOS.add(orderVO);
+            }
+            //返回result对象
+            return new PageResult(total, orderVOS);
         }
+        return null;
+    }
+}
 

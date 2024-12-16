@@ -4,8 +4,8 @@ import com.sky.entity.Orders;
 import com.sky.mapper.OrderMapper;
 import com.sky.mapper.UserMapper;
 import com.sky.service.ReportService;
-import com.sky.vo.TurnoverReportVO;
-import com.sky.vo.UserReportVO;
+import com.sky.vo.*;
+import io.swagger.models.auth.In;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -114,6 +114,73 @@ public class ReportServiceImpl implements ReportService {
                 .dateList(StringUtils.join(dateList,","))
                 .newUserList(StringUtils.join(newUserList,","))
                 .totalUserList(StringUtils.join(totalUserList,","))
+                .build();
+    }
+
+    /**
+     * 订单统计
+     * @param begin
+     * @param end
+     * @return
+     */
+//    //日期，以逗号分隔，例如：2022-10-01,2022-10-02,2022-10-03
+//    private String dateList;
+//    //每日订单数，以逗号分隔，例如：260,210,215
+//    private String orderCountList;
+//    //每日有效订单数，以逗号分隔，例如：20,21,10
+//    private String validOrderCountList;
+//    //订单总数
+//    private Integer totalOrderCount;
+//    //有效订单数
+//    private Integer validOrderCount;
+//    //订单完成率
+//    private Double orderCompletionRate;
+    @Override
+    public OrderReportVO getOrderStatistics(LocalDate begin, LocalDate end) {
+        List<LocalDate> dateList = new ArrayList<>();
+        dateList.add(begin);
+        while (!begin.equals(end)){
+            begin= begin.plusDays(1);
+            dateList.add(begin);
+        }
+        //每日订单数
+        List<Integer> orderCountList = new ArrayList<>();
+        List<Integer> validOrderCountList = new ArrayList<>();
+        //定义变量
+        Integer countListOrder=0;
+        Integer vCountListOrder=0;
+
+        for (LocalDate date : dateList) {
+            LocalDateTime beginTime = LocalDateTime.of(date, LocalTime.MIN);
+            LocalDateTime endTime = LocalDateTime.of(date, LocalTime.MAX);
+            Map map = new HashMap();
+            map.put("begin",beginTime);
+            map.put("end",endTime);
+            //查询每天的订单总数 select count(id) from orders where order_time > ? and ordertime < ?
+            Integer count = orderMapper.countByMap(map);
+            //查询每天的有效订单数 select count(id) from orders where order_time > ? and ordertime < ? and status = 已完成
+            map.put("status",Orders.COMPLETED);
+            Integer validCount = orderMapper.countByMap(map);
+            orderCountList.add(count);
+            validOrderCountList.add(validCount);
+            //计算时间区间内的区间订单总数量
+            countListOrder = countListOrder + count;
+            vCountListOrder = vCountListOrder + validCount;
+        }
+        Double orderCompletionRate =0.0;
+        if (countListOrder != 0 && vCountListOrder != 0){
+            orderCompletionRate = vCountListOrder.doubleValue() / countListOrder;
+        }
+
+        //计算区间内的有效订单数量
+        return OrderReportVO
+                .builder()
+                .validOrderCountList(StringUtils.join(validOrderCountList,","))
+                .orderCountList(StringUtils.join(orderCountList,","))
+                .dateList(StringUtils.join(dateList,","))
+                .validOrderCount(vCountListOrder)
+                .totalOrderCount(countListOrder)
+                .orderCompletionRate(orderCompletionRate)
                 .build();
     }
 }

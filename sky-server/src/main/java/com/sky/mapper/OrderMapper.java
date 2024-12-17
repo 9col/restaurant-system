@@ -63,7 +63,6 @@ public interface OrderMapper {
      *  各个状态的订单数量统计
      * @return
      */
-    @Select("select count(id) from orders where status=#{status}")
     Integer getStatisticsNumber(Integer status);
 
     /**
@@ -95,4 +94,11 @@ public interface OrderMapper {
      * @return
      */
     List<GoodsSalesDTO> getTop10(LocalDateTime begin, LocalDateTime end);
+
+    /**
+     * 动态查询订单数量
+     * @param map
+     * @return
+     */
+    Integer getNumberByMap(Map map);
 }

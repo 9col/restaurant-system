@@ -35,49 +35,58 @@ public class WorkSpaceServiceImpl implements WorkSpaceService {
      * @return
      */
     @Override
-    public BusinessDataVO getBusinessData() {
-        LocalDate time = LocalDate.now();
-        LocalDateTime beginTime = LocalDateTime.of(time, LocalTime.MIN);
-        LocalDateTime endTime = LocalDateTime.of(time, LocalTime.MAX);
-        //新增用户数
-        Map map = new HashMap();
-        map.put("beginTime",beginTime);
-        map.put("endTime",endTime);
-        Integer newUserCount = userMapper.countByMap(map);
+    /**
+     * 根据时间段统计营业数据
+     * @param begin
+     * @param end
+     * @return
+     */
+    public BusinessDataVO getBusinessData(LocalDateTime begin, LocalDateTime end) {
+        /**
+         * 营业额：当日已完成订单的总金额
+         * 有效订单：当日已完成订单的数量
+         * 订单完成率：有效订单数 / 总订单数
+         * 平均客单价：营业额 / 有效订单数
+         * 新增用户：当日新增用户的数量
+         */
 
-        //今日营业额
-        Map map2 = new HashMap();
-        map2.put("begin",beginTime);
-        map2.put("end",endTime);
-        map2.put("status", Orders.COMPLETED);
-        Double amountCount = orderMapper.sumByMap(map2);
-        if (amountCount==null){
-            amountCount=0.0;
-        }
-        //今日订单完成率
-        Map map3 = new HashMap();
-        map3.put("begin",beginTime);
-        map3.put("end",endTime);
-        map3.put("status",Orders.COMPLETED);
-        Integer completedOrder = orderMapper.getNumberByMap(map3);//今日已完成订单数
-        Integer totalOrder = orderMapper.getNumberByMap(map);//今日订单数
-        Double orderCompletionRate = 0.0;
+        Map map = new HashMap();
+        map.put("begin",begin);
+        map.put("end",end);
+
+        //查询总订单数
+        Integer totalOrderCount = orderMapper.countByMap(map);
+
+        map.put("status", Orders.COMPLETED);
+        //营业额
+        Double turnover = orderMapper.sumByMap(map);
+        turnover = turnover == null? 0.0 : turnover;
+
+        //有效订单数
+        Integer validOrderCount = orderMapper.countByMap(map);
+
         Double unitPrice = 0.0;
-        if (totalOrder !=0){
-            orderCompletionRate = completedOrder.doubleValue()/totalOrder;
-            //平均单价 = 今日营业额/今日订单数
-            unitPrice = amountCount/totalOrder;
-            unitPrice = Math.round(unitPrice * 10.0) / 10.0;
+
+        Double orderCompletionRate = 0.0;
+        if(totalOrderCount != 0 && validOrderCount != 0){
+            //订单完成率
+            orderCompletionRate = validOrderCount.doubleValue() / totalOrderCount;
+            //平均客单价
+            unitPrice = turnover / validOrderCount;
         }
-        //有效订单数 = 已完成订单数
+
+        //新增用户数
+        Integer newUsers = userMapper.countByMap(map);
+
         return BusinessDataVO.builder()
+                .turnover(turnover)
+                .validOrderCount(validOrderCount)
                 .orderCompletionRate(orderCompletionRate)
-                .newUsers(newUserCount)
-                .turnover(amountCount)
                 .unitPrice(unitPrice)
-                .validOrderCount(completedOrder)
+                .newUsers(newUsers)
                 .build();
     }
+
     /**
      * 查询订单管理数据
      *

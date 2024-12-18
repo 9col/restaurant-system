@@ -11,6 +11,7 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface SetmealMapper {
@@ -78,4 +79,11 @@ public interface SetmealMapper {
             "ON sd.dish_id = d.id " +
             "WHERE sd.setmeal_id=#{id}")
     List<DishItemVO> getSetmealDishBySetmealId(Long id);
+
+    /**
+     * 根据条件统计套餐数量
+     * @param map
+     * @return
+     */
+    Integer countByMap(Map map);
 }
